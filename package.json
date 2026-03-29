@@ -1,0 +1,154 @@
+{
+  "name": "vscode-ai-assistant",
+  "displayName": "AI Assistant",
+  "description": "Multi-model AI coding assistant for VS Code",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "IntelliSense",
+    "AI"
+  ],
+  "activationEvents": [
+    "onCommand:ai-assistant.codeCompletion",
+    "onCommand:ai-assistant.codeReview",
+    "onCommand:ai-assistant.refactor",
+    "onCommand:ai-assistant.generateDocs",
+    "onCommand:ai-assistant.explainCode",
+    "onCommand:ai-assistant.chat",
+    "onCommand:ai-assistant.configureApiKeys",
+    "onView:ai-assistant-sidebar"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ai-assistant.codeCompletion",
+        "title": "AI: Code Completion"
+      },
+      {
+        "command": "ai-assistant.codeReview",
+        "title": "AI: Code Review"
+      },
+      {
+        "command": "ai-assistant.refactor",
+        "title": "AI: Refactor Code"
+      },
+      {
+        "command": "ai-assistant.generateDocs",
+        "title": "AI: Generate Documentation"
+      },
+      {
+        "command": "ai-assistant.explainCode",
+        "title": "AI: Explain Code"
+      },
+      {
+        "command": "ai-assistant.chat",
+        "title": "AI: Chat"
+      },
+      {
+        "command": "ai-assistant.configureApiKeys",
+        "title": "AI: Configure API Keys"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "ai-assistant.codeCompletion",
+          "when": "editorHasSelection",
+          "group": "ai-assistant"
+        },
+        {
+          "command": "ai-assistant.codeReview",
+          "when": "editorHasSelection",
+          "group": "ai-assistant"
+        },
+        {
+          "command": "ai-assistant.refactor",
+          "when": "editorHasSelection",
+          "group": "ai-assistant"
+        },
+        {
+          "command": "ai-assistant.generateDocs",
+          "when": "editorHasSelection",
+          "group": "ai-assistant"
+        },
+        {
+          "command": "ai-assistant.explainCode",
+          "when": "editorHasSelection",
+          "group": "ai-assistant"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AI Assistant",
+      "properties": {
+        "ai-assistant.openaiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "OpenAI API Key"
+        },
+        "ai-assistant.anthropicApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Anthropic (Claude) API Key"
+        },
+        "ai-assistant.googleApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Google Gemini API Key"
+        },
+        "ai-assistant.ollamaEndpoint": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "description": "Ollama API Endpoint"
+        },
+        "ai-assistant.defaultModel": {
+          "type": "string",
+          "default": "gpt-4",
+          "description": "Default model to use",
+          "enum": ["gpt-4", "gpt-3.5-turbo", "claude-3-opus", "claude-3-sonnet", "gemini-pro", "ollama"]
+        },
+        "ai-assistant.language": {
+          "type": "string",
+          "default": "en",
+          "description": "Prompt language",
+          "enum": ["en", "zh"]
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": {
+        "id": "ai-assistant-sidebar",
+        "title": "AI Assistant",
+        "icon": "media/icon.svg"
+      }
+    },
+    "views": {
+      "ai-assistant-sidebar": [
+        {
+          "id": "ai-assistant-view",
+          "name": "AI Assistant"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/test-electron": "^2.3.8",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "openai": "^4.24.1",
+    "axios": "^1.6.2"
+  }
+}
