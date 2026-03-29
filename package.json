@@ -105,6 +105,16 @@
           "default": "http://localhost:11434",
           "description": "Ollama API Endpoint"
         },
+        "ai-assistant.customEndpoint": {
+          "type": "string",
+          "default": "",
+          "description": "Custom API Endpoint (e.g., DeepSeek, OpenAI compatible)"
+        },
+        "ai-assistant.customEndpointApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "API Key for custom endpoint"
+        },
         "ai-assistant.defaultModel": {
           "type": "string",
           "default": "gpt-4",

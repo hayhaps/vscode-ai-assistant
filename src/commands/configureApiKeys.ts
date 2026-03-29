@@ -11,6 +11,7 @@ export class ConfigureApiKeysCommand {
             { label: 'Anthropic API Key', description: 'Configure Claude API key' },
             { label: 'Google API Key', description: 'Configure Gemini API key' },
             { label: 'Ollama Endpoint', description: 'Configure local Ollama endpoint' },
+            { label: 'Custom Endpoint', description: 'Configure custom API (DeepSeek, OpenAI compatible)' },
             { label: 'View All Settings', description: 'Open settings.json' }
         ];
 
@@ -31,7 +32,10 @@ export class ConfigureApiKeysCommand {
                 await this.configureKey('ai-assistant.googleApiKey', 'Google API Key');
                 break;
             case 'Ollama Endpoint':
-                await this.configureEndpoint();
+                await this.configureEndpoint('ai-assistant.ollamaEndpoint', 'Ollama endpoint');
+                break;
+            case 'Custom Endpoint':
+                await this.configureCustomEndpoint();
                 break;
             case 'View All Settings':
                 await vscode.commands.executeCommand('workbench.action.openSettings', 'ai-assistant');
@@ -52,16 +56,38 @@ export class ConfigureApiKeysCommand {
         }
     }
 
-    private async configureEndpoint(): Promise<void> {
+    private async configureEndpoint(settingKey: string, displayName: string): Promise<void> {
         const endpoint = await vscode.window.showInputBox({
-            prompt: 'Enter Ollama endpoint:',
-            value: 'http://localhost:11434',
+            prompt: `Enter ${displayName}:`,
+            value: settingKey.includes('ollama') ? 'http://localhost:11434' : '',
             ignoreFocusOut: true
         });
 
         if (endpoint) {
-            await this.config.update('ai-assistant.ollamaEndpoint', endpoint, true);
-            vscode.window.showInformationMessage('Ollama endpoint saved!');
+            await this.config.update(settingKey, endpoint, true);
+            vscode.window.showInformationMessage(`${displayName} saved!`);
+        }
+    }
+
+    private async configureCustomEndpoint(): Promise<void> {
+        const endpoint = await vscode.window.showInputBox({
+            prompt: 'Enter Custom API Endpoint (e.g., https://api.deepseek.com):',
+            placeholder: 'https://api.deepseek.com',
+            ignoreFocusOut: true
+        });
+
+        if (!endpoint) { return; }
+
+        const apiKey = await vscode.window.showInputBox({
+            prompt: 'Enter API Key for custom endpoint:',
+            password: true,
+            ignoreFocusOut: true
+        });
+
+        if (apiKey) {
+            await this.config.update('ai-assistant.customEndpoint', endpoint, true);
+            await this.config.update('ai-assistant.customEndpointApiKey', apiKey, true);
+            vscode.window.showInformationMessage('Custom endpoint configured successfully!');
         }
     }
 }

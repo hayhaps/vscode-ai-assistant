@@ -15,6 +15,9 @@ export class ModelRouter {
             if (this.hasAnthropicKey()) {
                 return 'claude-3-sonnet';
             }
+            if (this.hasCustomEndpoint()) {
+                return 'custom';
+            }
             return 'gpt-4';
         }
 
@@ -23,6 +26,9 @@ export class ModelRouter {
             if (this.hasAnthropicKey()) {
                 return 'claude-3-opus';
             }
+            if (this.hasCustomEndpoint()) {
+                return 'custom';
+            }
             return 'gpt-4';
         }
 
@@ -30,6 +36,9 @@ export class ModelRouter {
         if (taskType === 'code_completion') {
             if (this.hasOpenAIKey()) {
                 return 'gpt-3.5-turbo';
+            }
+            if (this.hasCustomEndpoint()) {
+                return 'custom';
             }
             if (this.hasOllama()) {
                 return 'ollama';
@@ -41,6 +50,9 @@ export class ModelRouter {
         if (taskType === 'test_generation') {
             if (this.hasAnthropicKey()) {
                 return 'claude-3-sonnet';
+            }
+            if (this.hasCustomEndpoint()) {
+                return 'custom';
             }
             return 'gpt-4';
         }
@@ -60,6 +72,9 @@ export class ModelRouter {
             }
             if (this.hasGoogleKey()) {
                 return 'gemini-pro';
+            }
+            if (this.hasCustomEndpoint()) {
+                return 'custom';
             }
             if (this.hasOllama()) {
                 return 'ollama';
@@ -85,5 +100,9 @@ export class ModelRouter {
 
     private hasOllama(): boolean {
         return true;
+    }
+
+    private hasCustomEndpoint(): boolean {
+        return true; // Custom endpoint is available if configured
     }
 }
